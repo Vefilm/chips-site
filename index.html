@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHiPS — A Table for Everyone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #F8F4EE;
+      --ink:       #181818;
+      --mid:       #555;
+      --light:     #999;
+      --rule:      #C9BBA8;
+      --serif:     'Playfair Display', Georgia, serif;
+      --body-font: 'EB Garamond', Georgia, serif;
+      --sans:      'Inter', system-ui, sans-serif;
+      --col:       680px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 19px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── UTILITY ── */
+    hr.rule { border: none; border-top: 1px solid var(--rule); margin: 0; }
+    hr.rule.double { border-top: 3px double var(--rule); }
+
+    .label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    .caption {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--mid);
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead { text-align: center; padding: 42px 24px 0; }
+
+    .masthead-eyebrow {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.2s forwards;
+    }
+
+    .masthead-rule { border: none; border-top: 1px solid var(--rule); margin: 0 auto 22px; max-width: 480px; }
+
+    .site-title {
+      font-family: var(--serif);
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--ink);
+      opacity: 0;
+      animation: titleIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    @keyframes titleIn {
+      from { opacity: 0; letter-spacing: 0.14em; }
+      to   { opacity: 1; letter-spacing: -0.02em; }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .site-subtitle {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 18px;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.5s forwards;
+    }
+
+    .masthead-rule-bottom { border: none; border-top: 3px double var(--rule); margin: 24px auto 0; max-width: 480px; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      display: block;
+      filter: grayscale(100%) contrast(1.08);
+      transform: scale(1.1);
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.80) 0%,
+        rgba(0,0,0,0.18) 55%,
+        transparent 100%
+      );
+    }
+
+    .hero-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: clamp(32px, 5vw, 72px);
+      max-width: 900px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroIn 1s ease 0.7s forwards;
+    }
+
+    @keyframes heroIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-kicker {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 78px);
+      font-weight: 900;
+      line-height: 1.0;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-deck {
+      font-family: var(--body-font);
+      font-size: clamp(15px, 2vw, 20px);
+      font-style: italic;
+      color: rgba(255,255,255,0.80);
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    [data-reveal][data-delay="1"] { transition-delay: 0.12s; }
+    [data-reveal][data-delay="2"] { transition-delay: 0.24s; }
+    [data-reveal][data-delay="3"] { transition-delay: 0.36s; }
+    [data-reveal][data-delay="4"] { transition-delay: 0.48s; }
+
+    /* ── SECTIONS ── */
+    .opening {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+      padding-top: clamp(72px, 10vw, 140px);
+      padding-bottom: clamp(56px, 7vw, 100px);
+      padding-left: clamp(24px, 6vw, 80px);
+      padding-right: clamp(24px, 6vw, 80px);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .opening-stat {
+      text-align: right;
+      padding-right: clamp(20px, 3vw, 50px);
+      border-right: 1px solid var(--rule);
+      position: sticky;
+      top: 60px;
+    }
+
+    .opening-stat .number {
+      font-family: var(--serif);
+      font-size: clamp(72px, 10vw, 130px);
+      font-weight: 900;
+      line-height: 0.85;
+      color: var(--ink);
+      display: block;
+    }
+
+    .opening-stat .unit {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      display: block;
+      margin-top: 12px;
+    }
+
+    .opening-stat .sub {
+      font-family: var(--body-font);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--mid);
+      margin-top: 6px;
+    }
+
+    .opening-text .intro-graf {
+      font-size: clamp(20px, 2.5vw, 26px);
+      line-height: 1.6;
+      margin-bottom: 1.4em;
+    }
+
+    .opening-text .intro-graf::first-letter {
+      font-family: var(--serif);
+      font-size: 5.4em;
+      font-weight: 900;
+      float: left;
+      line-height: 0.75;
+      padding-right: 0.08em;
+      padding-top: 0.05em;
+      color: var(--ink);
+    }
+
+    .opening-text p { margin-bottom: 1.2em; color: #2a2a2a; }
+
+    /* ── FULL-BLEED PHOTO ── */
+    .photo-full { width: 100%; line-height: 0; overflow: hidden; }
+
+    .photo-full img {
+      width: 100%;
+      display: block;
+      filter: grayscale(100%) contrast(1.08);
+      transition: transform 0.9s ease;
+    }
+
+    .photo-full:hover img { transform: scale(1.02); }
+
+    .photo-full.contained { max-width: 900px; margin: 0 auto; }
+
+    .photo-caption-row {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px clamp(24px, 6vw, 80px) 0;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 100px) clamp(24px, 6vw, 60px);
+      text-align: center;
+    }
+
+    .pull-quote blockquote {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3.5vw, 44px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .pull-quote blockquote::before {
+      content: '\201C';
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 11rem;
+      line-height: 0.75;
+      color: var(--rule);
+      display: block;
+      text-align: center;
+      margin-bottom: -20px;
+    }
+
+    .pull-quote blockquote::after { display: none; }
+
+    .pull-quote .attribution {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-top: 24px;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--ink);
+      padding: clamp(48px, 7vw, 80px) clamp(24px, 6vw, 80px);
+    }
+
+    .stats-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-item .n {
+      font-family: var(--serif);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-item .desc {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 10px;
+      display: block;
+    }
+
+    .stat-item .note {
+      font-family: var(--body-font);
+      font-style: italic;
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 4px;
+    }
+
+    /* ── PHOTO ESSAY GRID ── */
+    .essay-grid { display: grid; gap: 3px; padding: 3px 0; }
+    .essay-grid.two-up { grid-template-columns: 1fr 1fr; }
+    .essay-grid.three-up { grid-template-columns: 2fr 1fr; }
+
+    .essay-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.5s ease, transform 0.6s ease;
+    }
+
+    .essay-grid .photo-slot { overflow: hidden; }
+    .essay-grid .photo-slot:hover img {
+      filter: grayscale(100%) contrast(1.22);
+      transform: scale(1.04);
+    }
+    .essay-grid .photo-slot.tall  { aspect-ratio: 4/5; }
+    .essay-grid .photo-slot.wide  { aspect-ratio: 5/4; }
+    .essay-grid .photo-slot.square { aspect-ratio: 1/1; }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      max-width: var(--col);
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 100px) clamp(24px, 6vw, 80px);
+    }
+
+    .timeline-head {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 40px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 28px;
+      padding: 22px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .timeline-item:last-child { border-bottom: 1px solid var(--rule); }
+
+    .timeline-year {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      padding-top: 2px;
+    }
+
+    .timeline-text p { font-size: 16px; line-height: 1.6; color: #2a2a2a; }
+
+    /* ── PROGRAMS ── */
+    .programs {
+      padding: clamp(56px, 8vw, 100px) clamp(24px, 6vw, 80px);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .programs-head { margin-bottom: 56px; }
+
+    .programs-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+
+    .program-item { padding-top: 24px; border-top: 2px solid var(--ink); }
+
+    .program-number {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 16px;
+    }
+
+    .program-title {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .program-body { font-size: 16px; line-height: 1.7; color: #333; }
+
+    .program-detail {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* ── SPLIT ── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0; }
+    .split.reverse { direction: rtl; }
+    .split.reverse > * { direction: ltr; }
+
+    .split-photo { overflow: hidden; line-height: 0; height: 600px; }
+
+    .split-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.5s ease, transform 0.6s ease;
+    }
+
+    .split-photo:hover img {
+      filter: grayscale(100%) contrast(1.18);
+      transform: scale(1.04);
+    }
+
+    .split-text { padding: clamp(40px, 5vw, 80px); }
+
+    .split-text h3 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .split-text p { font-size: 17px; line-height: 1.75; color: #2a2a2a; margin-bottom: 1em; }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: clamp(64px, 9vw, 120px) clamp(24px, 6vw, 80px);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p { font-size: 17px; color: var(--mid); margin-bottom: 36px; line-height: 1.6; }
+
+    .cta-link {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--ink);
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .cta-link:hover { opacity: 0.75; }
+
+    .cta-secondary {
+      display: block;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--light);
+      margin-top: 18px;
+      text-decoration: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: clamp(40px, 5vw, 64px) clamp(24px, 6vw, 80px);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left .footer-org { font-family: var(--serif); font-size: 22px; font-weight: 900; color: var(--ink); }
+
+    .footer-left .footer-address {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--mid);
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    .footer-right { text-align: right; }
+
+    .footer-right .footer-photo-credit {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--light);
+      line-height: 1.7;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .opening { grid-template-columns: 1fr; gap: 40px; }
+      .opening-stat {
+        text-align: left;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding-right: 0;
+        padding-bottom: 32px;
+        position: static;
+      }
+      .programs-grid { grid-template-columns: 1fr; gap: 32px; }
+      .split { grid-template-columns: 1fr; }
+      .split.reverse { direction: ltr; }
+      .split-photo { height: 360px; }
+      .stats-inner { grid-template-columns: 1fr; gap: 32px; }
+      .essay-grid.two-up { grid-template-columns: 1fr; }
+      .essay-grid.three-up { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── MASTHEAD ── -->
+  <header class="masthead">
+    <p class="masthead-eyebrow">Brooklyn, New York &nbsp;·&nbsp; A Documentary</p>
+    <hr class="masthead-rule">
+    <h1 class="site-title">CHiPS</h1>
+    <p class="site-subtitle">Community Help in Park Slope &nbsp;·&nbsp; Founded 1971</p>
+    <hr class="masthead-rule-bottom">
+  </header>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <img
+      src="photos/WhatsApp%20Image%202026-05-25%20at%209.26.12%20PM.jpeg"
+      alt="A man in plaid receives a carton of milk from a CHiPS volunteer, Brooklyn"
+      loading="eager"
+    >
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <p class="hero-kicker">Park Slope &nbsp;·&nbsp; Brooklyn</p>
+      <h2 class="hero-headline">A Table<br>for <em>Everyone</em></h2>
+      <p class="hero-deck">For more than fifty years, a brownstone on Fourth Avenue has been quietly feeding Brooklyn. No questions asked.</p>
+    </div>
+  </div>
+
+  <!-- ── OPENING SPREAD ── -->
+  <div class="opening">
+    <aside class="opening-stat" data-reveal>
+      <span class="number">500</span>
+      <span class="unit">Neighbors fed</span>
+      <span class="sub">Every single day,<br>Monday through Saturday</span>
+    </aside>
+    <div class="opening-text">
+      <p class="intro-graf" data-reveal>On any given morning in Park Slope, a line forms before the doors open at 200 Fourth Avenue. The building is an old brownstone, four floors, no sign above the door. Inside, volunteers are already at the stoves.</p>
+      <p data-reveal data-delay="1">This is CHiPS, Community Help in Park Slope, and it has been here since 1971. It predates the gentrification of the neighborhood around it, the boutiques and the bars, the real estate that would make the same block unrecognizable to the people who founded it. CHiPS did not move. The need stayed too.</p>
+      <p data-reveal data-delay="2">Founded by members of St. Francis Xavier Church, CHiPS began as something close to a dare. A group of people inspired by the spirit of Vatican II and the parable of the Good Samaritan decided to act on the text rather than interpret it. They opened a storefront on Sixth Avenue and served coffee and sandwiches every evening. Medical consults. Legal assistance. Whatever was needed. Whatever they could give.</p>
+      <p data-reveal data-delay="3">In 1976, the organization moved to its current home and expanded. What began as an evening gesture became a full operation: six days a week, three meals, a food pantry, a shelter for young mothers and their infants. More than fifty years on, CHiPS feeds around 500 people a day, puts out 192,000 meals a year, and hands out 25,000 pantry bags. The brownstone holds.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ── FULL-BLEED PHOTO ── -->
+  <div class="photo-full" data-reveal>
+    <img
+      src="photos/DSCF1311.JPG"
+      alt="Two community members at a CHiPS distribution event, Brooklyn"
+      loading="lazy"
+    >
+  </div>
+  <div class="photo-caption-row">
+    <p class="caption">CHiPS serves the same Brooklyn it was founded in. The neighborhood changed around it. The need did not. · Park Slope / Gowanus, 2025</p>
+  </div>
+
+  <!-- ── PULL QUOTE ── -->
+  <div class="pull-quote" data-reveal>
+    <hr class="rule">
+    <div style="padding: clamp(48px, 6vw, 80px) 0;">
+      <blockquote>
+        We don't ask how you got here. We don't check papers. You come to the table, you eat.
+      </blockquote>
+      <p class="attribution">The founding principle of CHiPS, 1971</p>
+    </div>
+    <hr class="rule">
+  </div>
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item" data-reveal>
+        <span class="n" data-count="192000">192,000</span>
+        <span class="desc">Meals served per year</span>
+        <p class="note">Six days a week, every week</p>
+      </div>
+      <div class="stat-item" data-reveal data-delay="1">
+        <span class="n" data-count="25000">25,000</span>
+        <span class="desc">Pantry bags distributed</span>
+        <p class="note">Thursdays &amp; Saturdays, 11am–1pm</p>
+      </div>
+      <div class="stat-item" data-reveal data-delay="2">
+        <span class="n" data-count="53" data-suffix="+">53+</span>
+        <span class="desc">Years of continuous operation</span>
+        <p class="note">Since November 1971</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHOTO ESSAY GRID 1 ── -->
+  <div class="essay-grid two-up" style="margin-top: 3px;">
+    <div class="photo-slot tall" data-reveal>
+      <img src="photos/DSCF1287-2.jpg" alt="A woman smiles at a CHiPS distribution table, Brooklyn" loading="lazy">
+    </div>
+    <div class="photo-slot tall" data-reveal data-delay="1">
+      <img src="photos/DSCF1372-2.jpg" alt="A volunteer's arm reaches into a bin of fresh potatoes at CHiPS" loading="lazy" style="object-position: center 70%;">
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 10px clamp(24px, 6vw, 80px) 0;">
+    <div></div>
+    <p class="caption">No face, no name. Only an arm reaching into the light. The volunteer is anyone. That is the point.</p>
+  </div>
+
+  <!-- ── SPLIT: The Work ── -->
+  <div class="split" style="margin-top: 48px;">
+    <div class="split-photo" data-reveal>
+      <img src="photos/DSCF1758-2.jpg" alt="A volunteer lifts a heavy bag of fresh produce at a CHiPS street distribution, Brooklyn" loading="lazy">
+    </div>
+    <div class="split-text" data-reveal data-delay="1">
+      <p class="label" style="margin-bottom: 16px;">The Work</p>
+      <h3>Showing up is the whole job</h3>
+      <p>CHiPS has never been an abstraction. There are no celebrity boards of directors, no branded campaigns. The organization runs on volunteers and donations, on the willingness of people who live in the neighborhood to show up before dawn and do physical work.</p>
+      <p>The mobile pantry launched in the fall of 2023, extending reach beyond the brownstone to NYCHA housing developments in Gowanus, Marcy, Red Hook, and Kensington. Communities that couldn't easily get to the main site now have the main site coming to them. The van goes where the hunger is.</p>
+    </div>
+  </div>
+
+  <div class="split reverse" style="margin-top: 0;">
+    <div class="split-photo" data-reveal>
+      <img src="photos/DSCF1651.JPG" alt="A community member laughs as she receives a head of fresh cabbage at CHiPS" loading="lazy" style="object-position: 80% center;">
+    </div>
+    <div class="split-text" data-reveal data-delay="1">
+      <p class="label" style="margin-bottom: 16px;">Food Justice</p>
+      <h3>Breaking down barriers to healthy living</h3>
+      <p>CHiPS has always understood food as a justice issue, not a charity one. The people it serves are not recipients of generosity. They are members of a community that deserves good food, offered the same way it would be offered to anyone: without conditions.</p>
+      <p>The Park Slope Food Co-op was among the first local businesses to donate regularly, a partnership that has continued for decades. CHiPS works with dozens of food partners to keep the pantry stocked with fresh produce, protein, and staples.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ── PHOTO: PRODUCE ── -->
+  <div class="photo-full contained" style="margin-top: 64px; margin-bottom: 0;" data-reveal>
+    <img
+      src="photos/DSCF1775.JPG"
+      alt="Fresh produce at a CHiPS distribution event"
+      loading="lazy"
+    >
+  </div>
+  <div class="photo-caption-row" style="margin-bottom: 64px;">
+    <p class="caption">Fresh vegetables at a CHiPS street distribution. Every week, 25,000 pantry bags go out stocked with whole foods and produce alongside shelf-stable staples.</p>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ── PHOTO ESSAY: HANDS AT WORK ── -->
+  <div class="essay-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 3px; margin-bottom: 3px;">
+    <div class="photo-slot wide" data-reveal>
+      <img src="photos/DSCF1456.JPG" alt="An elderly woman accepts a can of food from a gloved volunteer at CHiPS" loading="lazy">
+    </div>
+    <div class="photo-slot wide" data-reveal data-delay="1">
+      <img src="photos/DSCF1571.JPG" alt="Two volunteers laugh while breaking down cardboard boxes at a CHiPS street distribution" loading="lazy">
+    </div>
+    <div class="photo-slot wide" data-reveal data-delay="2">
+      <img src="photos/DSCF1731.JPG" alt="Three volunteers sort produce together at a CHiPS street distribution" loading="lazy">
+    </div>
+  </div>
+
+  <div class="photo-full contained" style="margin-top: 64px; margin-bottom: 64px;" data-reveal>
+    <img
+      src="photos/DSCF1440.JPG"
+      alt="A CHiPS volunteer smiles between bags of food at a Brooklyn street distribution"
+      loading="lazy"
+    >
+  </div>
+
+  <hr class="rule">
+
+  <!-- ── TIMELINE ── -->
+  <div class="timeline">
+    <p class="timeline-head" data-reveal>A Brief History</p>
+
+    <div class="timeline-item" data-reveal>
+      <div class="timeline-year">1971</div>
+      <div class="timeline-text">
+        <p>Founded by members of St. Francis Xavier Church, CHiPS opens a storefront on Sixth Avenue offering coffee, sandwiches, free medical consultations, and legal assistance every evening. The first Catholic nonprofit in Park Slope to focus solely on food insecurity and homelessness.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-reveal data-delay="1">
+      <div class="timeline-year">1976</div>
+      <div class="timeline-text">
+        <p>CHiPS moves to its permanent home at 200 Fourth Avenue, a four-story brownstone between Park Slope and Gowanus. Operations expand to full-time, with hot meals available six days a week to anyone who walks through the door.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-reveal data-delay="2">
+      <div class="timeline-year">2023</div>
+      <div class="timeline-text">
+        <p>The Mobile Pantry program launches, bringing food distribution directly to NYCHA developments across Brooklyn: Gowanus Houses, Marcy Houses, South Slope PS 124, Kensington Plaza, and Red Hook PS 15. The van runs regular weekly routes.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-reveal data-delay="3">
+      <div class="timeline-year">2025</div>
+      <div class="timeline-text">
+        <p>CHiPS is named a Brooklyn Org Spark Prize Winner, receiving a $100,000 unrestricted grant. After more than fifty years of operation, the organization remains housed in the same brownstone, serving the same mission.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ── PROGRAMS ── -->
+  <div class="programs">
+    <div class="programs-head" data-reveal>
+      <p class="label" style="margin-bottom: 16px;">What CHiPS Does</p>
+      <h2>Three pillars,<br>one address</h2>
+    </div>
+    <div class="programs-grid">
+
+      <div class="program-item" data-reveal>
+        <p class="program-number">01</p>
+        <h3 class="program-title">Community Meals</h3>
+        <p class="program-body">Hot breakfast and lunch served six days a week to anyone in need. No identification required. No paperwork. The meal program has operated continuously since 1976, averaging 500 people per day.</p>
+        <p class="program-detail">
+          Breakfast · Mon–Sat, 9:00–10:30am<br>
+          Lunch &nbsp;&nbsp;&nbsp;· Mon–Sat, 11:00am–1:00pm
+        </p>
+      </div>
+
+      <div class="program-item" data-reveal data-delay="1">
+        <p class="program-number">02</p>
+        <h3 class="program-title">Food Pantry &amp; Mobile Van</h3>
+        <p class="program-body">A twice-weekly pantry at 200 Fourth Avenue distributes fresh produce, protein, and shelf staples. The Mobile Pantry, launched in 2023, reaches NYCHA communities across Brooklyn that cannot easily access the main site.</p>
+        <p class="program-detail">
+          Pantry at 200 Fourth Ave · Thu &amp; Sat, 11am–1pm<br>
+          Mobile routes · Gowanus · Marcy · Red Hook · Kensington
+        </p>
+      </div>
+
+      <div class="program-item" data-reveal data-delay="2">
+        <p class="program-number">03</p>
+        <h3 class="program-title">The Frances Residence</h3>
+        <p class="program-body">Transitional housing and full support services for pregnant women and new mothers, with their infants. The Frances Residence houses up to nine women at a time. It gives them somewhere stable to land during one of the most demanding stretches of early parenthood.</p>
+        <p class="program-detail">
+          Transitional housing for mothers &amp; infants<br>
+          Prenatal and postpartum support services
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── ESSAY GRID 2 ── -->
+  <div class="essay-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 0;">
+    <div class="photo-slot wide" data-reveal>
+      <img src="photos/DSCF1746-2.jpg" alt="Volunteers sort produce together on a Brooklyn street, apartment buildings behind them" loading="lazy">
+    </div>
+    <div class="photo-slot wide" data-reveal data-delay="1">
+      <img src="photos/DSCF1643-2.jpg" alt="Two community members exchange a bag of produce at a CHiPS distribution" loading="lazy">
+    </div>
+    <div class="photo-slot wide" data-reveal data-delay="2">
+      <img src="photos/DSCF1299.JPG" alt="A volunteer holds up fresh produce at a CHiPS street distribution, Brooklyn" loading="lazy">
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section" data-reveal>
+    <hr class="rule" style="margin-bottom: clamp(48px, 6vw, 80px);">
+    <p class="label" style="margin-bottom: 20px;">Get Involved</p>
+    <h2>The table is only as long as the people who set it</h2>
+    <p>CHiPS runs on volunteers, food donations, and the financial support of the community it serves. Every contribution goes directly to meals, pantry bags, and housing.</p>
+    <a href="https://www.chipsonline.org/donate" class="cta-link" target="_blank" rel="noopener">Support CHiPS</a>
+    <a href="https://www.chipsonline.org" class="cta-secondary" target="_blank" rel="noopener">chipsonline.org →</a>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-left">
+      <p class="footer-org">CHiPS</p>
+      <p class="footer-address">
+        200 Fourth Avenue · Brooklyn, New York 11217<br>
+        Community Help in Park Slope, Inc.<br>
+        <a href="https://www.chipsonline.org" style="color: var(--mid); text-decoration: none;">chipsonline.org</a>
+      </p>
+    </div>
+    <div class="footer-right">
+      <p class="footer-photo-credit">
+        Photography by Pedro Feria Pino<br>
+        Park Slope / Gowanus, Brooklyn · 2025<br>
+        <span style="color: var(--rule);">All photographs documentary B&amp;W</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Scroll reveal
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('revealed');
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => revealObs.observe(el));
+
+      // Hero parallax
+      const heroImg = document.querySelector('.hero img');
+      if (heroImg) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY < window.innerHeight * 1.5) {
+            heroImg.style.transform = `scale(1.1) translateY(${window.scrollY * 0.18}px)`;
+          }
+        }, { passive: true });
+      }
+
+      // Stat counters
+      function countUp(el, target, suffix) {
+        const duration = 2200;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString() + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toLocaleString() + suffix;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const statsBar = document.querySelector('.stats-bar');
+      if (statsBar) {
+        new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.querySelectorAll('.n[data-count]').forEach(el => {
+                countUp(el, parseInt(el.dataset.count), el.dataset.suffix || '');
+              });
+            }
+          });
+        }, { threshold: 0.4 }).observe(statsBar);
+      }
+
+    });
+  </script>
+
+</body>
+</html>
