@@ -375,6 +375,14 @@
     .essay-grid { display: grid; gap: 3px; padding: 3px 0; }
     .essay-grid.two-up { grid-template-columns: 1fr 1fr; }
     .essay-grid.three-up { grid-template-columns: 2fr 1fr; }
+    .essay-grid.three-col { grid-template-columns: 1fr 1fr 1fr; }
+
+    .photo-caption-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      padding: 10px clamp(24px, 6vw, 80px) 0;
+    }
 
     .essay-grid img {
       width: 100%;
@@ -608,6 +616,9 @@
       .stats-inner { grid-template-columns: 1fr; gap: 32px; }
       .essay-grid.two-up { grid-template-columns: 1fr; }
       .essay-grid.three-up { grid-template-columns: 1fr; }
+      .essay-grid.three-col { grid-template-columns: 1fr; }
+      .photo-caption-pair { display: block; }
+      .pull-quote blockquote::before { font-size: 5rem; margin-bottom: -10px; }
       footer { flex-direction: column; align-items: flex-start; }
       .footer-right { text-align: left; }
     }
@@ -711,7 +722,7 @@
       <img src="photos/DSCF1372-2.jpg" alt="A volunteer's arm reaches into a bin of fresh potatoes at CHiPS" loading="lazy" style="object-position: center 70%;">
     </div>
   </div>
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 10px clamp(24px, 6vw, 80px) 0;">
+  <div class="photo-caption-pair">
     <div></div>
     <p class="caption">No face, no name. Only an arm reaching into the light. The volunteer is anyone. That is the point.</p>
   </div>
@@ -758,7 +769,7 @@
   <hr class="rule">
 
   <!-- ── PHOTO ESSAY: HANDS AT WORK ── -->
-  <div class="essay-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 3px; margin-bottom: 3px;">
+  <div class="essay-grid three-col" style="margin-top: 3px; margin-bottom: 3px;">
     <div class="photo-slot wide" data-reveal>
       <img src="photos/DSCF1456.JPG" alt="An elderly woman accepts a can of food from a gloved volunteer at CHiPS" loading="lazy">
     </div>
@@ -857,7 +868,7 @@
   </div>
 
   <!-- ── ESSAY GRID 2 ── -->
-  <div class="essay-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 0;">
+  <div class="essay-grid three-col" style="margin-top: 0;">
     <div class="photo-slot wide" data-reveal>
       <img src="photos/DSCF1746-2.jpg" alt="Volunteers sort produce together on a Brooklyn street, apartment buildings behind them" loading="lazy">
     </div>
@@ -913,9 +924,9 @@
 
       document.querySelectorAll('[data-reveal]').forEach(el => revealObs.observe(el));
 
-      // Hero parallax
+      // Hero parallax — desktop only
       const heroImg = document.querySelector('.hero img');
-      if (heroImg) {
+      if (heroImg && !window.matchMedia('(max-width: 900px)').matches) {
         window.addEventListener('scroll', () => {
           if (window.scrollY < window.innerHeight * 1.5) {
             heroImg.style.transform = `scale(1.1) translateY(${window.scrollY * 0.18}px)`;
